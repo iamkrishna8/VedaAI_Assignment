@@ -14,7 +14,7 @@ Production-oriented Node.js API for AI-powered exam paper generation. Teachers s
 
 ```
                     ┌─────────────────────────────────────────┐
-                    │           Client (React)               │
+                    │        Client (Next.js)                │
                     │  REST + Socket.IO (subscribe:assignment)│
                     └───────────────┬─────────────────────────┘
                                     │ HTTP / WS
@@ -112,7 +112,7 @@ Required variables:
 | `REDIS_HOST` + `REDIS_PASSWORD` | Or `REDIS_URL` for Upstash |
 | `GEMINI_API_KEY` | Gemini API key |
 | `PORT` | Default `4000` |
-| `CORS_ORIGIN` | Frontend URL, e.g. `http://localhost:5173` |
+| `CORS_ORIGIN` | Frontend URL, e.g. `http://localhost:3000` |
 
 `REDIS_HOST` must be **hostname only** (no `https://`).
 
@@ -147,6 +147,24 @@ powershell -ExecutionPolicy Bypass -File scripts/test-full-api.ps1
 
 # WebSocket flow
 npx tsx scripts/test-ws-generation.ts
+```
+
+### Docker
+
+From the **repository root** (runs MongoDB + Redis + server + client):
+
+```bash
+cp .env.docker.example .env
+# Set GEMINI_API_KEY in .env
+docker compose up --build
+```
+
+API: **http://localhost:4000** — uses `MONGO_URI=mongodb://mongo:27017/vedaai` and `REDIS_URL=redis://redis:6379` inside the stack.
+
+Build only the server image:
+
+```bash
+docker build -t vedaai-server .
 ```
 
 ---
@@ -296,4 +314,4 @@ Status lifecycle: `pending` → `queued` → `processing` → `completed` | `fai
 
 ## License
 
-ISC
+Proprietary — company submission.

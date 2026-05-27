@@ -1,0 +1,24 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies & build
+node_modules/
+dist/
+.next/
+out/
+build/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / AI tooling (do not commit)
+.vscode/
+.idea/
+.cursor/
+AGENTS.md
+CLAUDE.md
+rules.png

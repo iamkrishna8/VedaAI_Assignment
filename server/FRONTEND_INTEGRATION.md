@@ -1,6 +1,6 @@
 # VedaAI Backend — Frontend Integration Guide
 
-This document is the **complete reference** for connecting a React (or any) frontend to the VedaAI assignment / question-paper API.
+This document is the **complete reference** for connecting the **Next.js** frontend (or any client) to the VedaAI assignment / question-paper API.
 
 **Backend repo folder:** `server/`  
 **Default base URL:** `http://localhost:4000`  
@@ -36,11 +36,11 @@ npm install socket.io-client
 
 (`fetch` is built into modern browsers; use `axios` if you prefer.)
 
-### 2. Environment variables (frontend `.env`)
+### 2. Environment variables (frontend `.env.local`)
 
 ```env
-VITE_API_URL=http://localhost:4000
-VITE_WS_URL=http://localhost:4000
+NEXT_PUBLIC_API_URL=http://localhost:4000
+NEXT_PUBLIC_WS_URL=http://localhost:4000
 ```
 
 ### 3. Minimal happy path
@@ -62,9 +62,9 @@ VITE_WS_URL=http://localhost:4000
 | Variable (backend `.env`) | Purpose |
 |---------------------------|---------|
 | `PORT` | HTTP + WebSocket port (default `4000`) |
-| `CLIENT_ORIGIN` | Allowed frontend origin, e.g. `http://localhost:5173` (Vite). If unset, all origins are allowed in dev. |
+| `CORS_ORIGIN` | Allowed frontend origin, e.g. `http://localhost:3000` (Next.js dev). |
 
-The backend uses `cors()` for REST and Socket.IO CORS for WebSockets. If the browser blocks requests, set `CLIENT_ORIGIN` to your Vite URL and restart the server.
+The backend uses `cors()` for REST and Socket.IO CORS for WebSockets. If the browser blocks requests, set `CORS_ORIGIN` to your frontend URL and restart the server.
 
 **No authentication** is implemented yet. All endpoints are open in development.
 
@@ -407,7 +407,7 @@ sequenceDiagram
 ```typescript
 import { io, Socket } from 'socket.io-client';
 
-const WS_URL = import.meta.env.VITE_WS_URL ?? 'http://localhost:4000';
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'http://localhost:4000';
 
 export const createAssignmentSocket = (): Socket =>
   io(WS_URL, {
@@ -457,7 +457,7 @@ socket.on('assignment:update', (data: AssignmentUpdatePayload) => {
 ### API helper (`src/api/assignments.ts`)
 
 ```typescript
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 const BASE = `${API_URL}/api/v1/assignments`;
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -512,7 +512,7 @@ import { io, Socket } from 'socket.io-client';
 import { assignmentsApi } from '../api/assignments';
 import type { AssignmentUpdatePayload, GeneratedPaper } from '../types/assignment';
 
-const WS_URL = import.meta.env.VITE_WS_URL ?? 'http://localhost:4000';
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'http://localhost:4000';
 
 export function useAssignmentGeneration(assignmentId: string | null) {
   const socketRef = useRef<Socket | null>(null);
@@ -718,8 +718,8 @@ export default defineConfig({
 Then use:
 
 ```env
-VITE_API_URL=
-VITE_WS_URL=
+NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_WS_URL=
 ```
 
 And call `/api/v1/assignments` (relative) and `io()` with no URL (same origin).

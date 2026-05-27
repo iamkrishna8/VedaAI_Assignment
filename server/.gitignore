@@ -17,9 +17,13 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# IDE
+# IDE / AI tooling
 .vscode/
 .idea/
+.cursor/
+AGENTS.md
+CLAUDE.md
+rules.png
 
 # Build / cache
 dist/
